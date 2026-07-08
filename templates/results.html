@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis Results - Brain Tumor Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="results-header">
+            <h1>🧠 Analysis Results</h1>
+            <p>AI-Powered Brain Tumor Detection Report</p>
+        </header>
+
+        <main class="results-content">
+            {% if error %}
+            <div class="error-card">
+                <div class="error-icon">⚠️</div>
+                <h2>Analysis Error</h2>
+                <p>{{ result }}</p>
+                <a href="{{ url_for('index') }}" class="retry-btn">
+                    <span class="btn-icon">↻</span>
+                    Try Again
+                </a>
+            </div>
+            {% else %}
+            <div class="results-grid">
+                <!-- Image Display -->
+                <div class="image-card">
+                    <h3>Uploaded Image</h3>
+                    {% if image_path %}
+                    <div class="image-container">
+                        <img src="{{ url_for('uploaded_file', filename=image_path) }}" alt="Analyzed Medical Image" class="result-image">
+                    </div>
+                    {% endif %}
+                </div>
+
+                <!-- Grad-CAM Visualization -->
+                {% if gradcam_path %}
+                <div class="image-card">
+                    <h3>Grad-CAM Heatmap</h3>
+                    <p class="gradcam-description">Areas highlighted in red indicate regions the model focused on for the prediction.</p>
+                    <div class="image-container">
+                        <img src="{{ url_for('uploaded_file', filename=gradcam_path) }}" alt="Grad-CAM Heatmap" class="result-image">
+                    </div>
+                </div>
+                {% endif %}
+
+                <!-- Analysis Results -->
+                <div class="analysis-card">
+                    <h3>Detection Results</h3>
+
+                    <div class="result-status {{ 'healthy' if result == 'Healthy' else 'tumor' }}">
+                        <div class="status-icon">
+                            {% if result == 'Healthy' %}
+                                ✅
+                            {% else %}
+                                ⚠️
+                            {% endif %}
+                        </div>
+                        <div class="status-content">
+                            <h2>{{ result }}</h2>
+                            <p class="status-description">
+                                {% if result == 'Healthy' %}
+                                    No tumor detected in the scan
+                                {% else %}
+                                    Tumor detected - Please consult a medical professional
+                                {% endif %}
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="confidence-meter">
+                        <div class="confidence-label">
+                            <span>Confidence Level</span>
+                            <span class="confidence-value">{{ confidence }}%</span>
+                        </div>
+                        <div class="confidence-bar">
+                            <div class="confidence-fill" style="width: {{ confidence }}%"></div>
+                        </div>
+                    </div>
+
+                    <div class="disclaimer">
+                        <p><strong>⚠️ Medical Disclaimer:</strong> This is an AI-assisted analysis tool for research purposes only. Results should not be used as a substitute for professional medical diagnosis. Always consult qualified healthcare providers for medical decisions.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="actions">
+                <a href="{{ url_for('index') }}" class="action-btn primary">
+                    <span class="btn-icon">📤</span>
+                    Analyze Another Image
+                </a>
+                <button onclick="window.print()" class="action-btn secondary">
+                    <span class="btn-icon">🖨️</span>
+                    Print Report
+                </button>
+            </div>
+            {% endif %}
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2024 Medical Imaging AI. For research and educational purposes only.</p>
+        </footer>
+    </div>
+</body>
+</html>
