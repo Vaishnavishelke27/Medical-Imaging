@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brain Tumor Detection - Medical Imaging AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="hero">
+            <div class="hero-content">
+                <h1>🧠 Advanced Brain Tumor Detection</h1>
+                <p class="subtitle">AI-Powered Medical Imaging Analysis for Early Detection</p>
+                {% if error %}
+                <div class="error-message">
+                    ⚠️ {{ error }}
+                </div>
+                {% endif %}
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="upload-section">
+                <div class="upload-card">
+                    <h2>Upload Medical Image</h2>
+                    <p>Select a brain CT/MRI scan for tumor detection analysis</p>
+
+                    <form action="/predict" method="post" enctype="multipart/form-data" class="upload-form">
+                        <div class="file-input-wrapper">
+                            <input type="file" name="file" id="file-input" accept="image/*" required>
+                            <label for="file-input" class="file-label">
+                                <span class="file-icon">📁</span>
+                                <span class="file-text">Choose Image File</span>
+                                <span class="file-hint">PNG, JPG, JPEG up to 16MB</span>
+                            </label>
+                        </div>
+
+                        <button type="submit" class="predict-btn">
+                            <span class="btn-icon">🔍</span>
+                            Analyze Image
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="features">
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Fast Analysis</h3>
+                    <p>Get results in seconds with our optimized AI model</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3>High Accuracy</h3>
+                    <p>Trained on thousands of medical images for reliable detection</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Secure & Private</h3>
+                    <p>Your medical data stays on your device</p>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2024 Medical Imaging AI. For research and educational purposes only.</p>
+        </footer>
+    </div>
+
+    <script>
+        // File input preview
+        document.getElementById('file-input').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const label = e.target.nextElementSibling;
+                label.querySelector('.file-text').textContent = file.name;
+                label.classList.add('selected');
+            }
+        });
+    </script>
+</body>
+</html>
